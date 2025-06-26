@@ -1,0 +1,16 @@
+(base) user@neharavi:~/Desktop/OSP-Maven-Clean$ rm -rf .git
+(base) user@neharavi:~/Desktop/OSP-Maven-Clean$ git init
+(base) user@neharavi:~/Desktop/OSP-Maven-Clean$ git add .
+(base) user@neharavi:~/Desktop/OSP-Maven-Clean$ git commit -m "Initial clean push of OSP project"
+(base) user@neharavi:~/Desktop/OSP-Maven-Clean$ git remote add origin https://github.com/NehaKankala/OSP.git
+(base) user@neharavi:~/Desktop/OSP-Maven-Clean$ git branch -M main
+(base) user@neharavi:~/Desktop/OSP-Maven-Clean$ git push -u origin main --force
+
+rm -rf .git
+git init
+git add .
+git commit -m "Initial commit"
+git remote add origin https://github.com/NehaKankala/OSP.git
+git branch -M main
+git push -u origin main --force
+
