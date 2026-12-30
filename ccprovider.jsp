@@ -1,4 +1,4 @@
-<%@ page import="java.sql.*" %>
+<%@ include file="/WEB-INF/db-config.jspf" %><%@ page import="java.sql.*" %>
 <%@ page import="java.util.*" %>
 <%
     String serviceType = null;
@@ -15,14 +15,10 @@
 
         // Database connection details
         String driver = "com.mysql.jdbc.Driver";
-        String connectionUrl = "jdbc:mysql://localhost:3306/";
-        String database = "service_provider";
-        String userid = "Neha";
-        String password = "neha1469";
 
         // Establishing connection
         Class.forName(driver);
-        connection = DriverManager.getConnection(connectionUrl + database, userid, password);
+        connection = ospOpenDatabase();
 
         // Query to fetch service providers based on address (location) if available
         statement = connection.createStatement();

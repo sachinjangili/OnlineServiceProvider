@@ -1,12 +1,8 @@
-<%@ page import="java.sql.*" %>
+<%@ include file="/WEB-INF/db-config.jspf" %><%@ page import="java.sql.*" %>
 <%@ page import="java.io.*" %>
 <%
     // Database connection details
     String driver = "com.mysql.jdbc.Driver";
-    String connectionUrl = "jdbc:mysql://localhost:3306/";
-    String database = "service_provider";
-    String userid = "Neha";
-    String password = "neha1469";
 
     // Get the user ID from the session
     Integer userId = (Integer) session.getAttribute("user_id");
@@ -22,7 +18,7 @@
 
     try {
         Class.forName(driver);
-        connection = DriverManager.getConnection(connectionUrl + database, userid, password);
+        connection = ospOpenDatabase();
 
         // Query to fetch orders for the logged-in user, including payment status
         String query = "SELECT o.order_id, o.service_id, o.address, o.phone, o.service_date, o.status, o.payment_status, " +

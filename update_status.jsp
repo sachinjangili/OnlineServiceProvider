@@ -1,12 +1,8 @@
-<%@ page import="java.sql.*" %>
+<%@ include file="/WEB-INF/db-config.jspf" %><%@ page import="java.sql.*" %>
 <%@ page import="java.io.*" %>
 <%
     // Database connection details
     String driver = "com.mysql.jdbc.Driver";
-    String connectionUrl = "jdbc:mysql://localhost:3306/";
-    String database = "service_provider";
-    String userid = "Neha";
-    String password = "neha1469";
 
     // Get order_id and status from the form
     String orderIdStr = request.getParameter("order_id");
@@ -25,7 +21,7 @@
     try {
         // Connect to the database
         Class.forName(driver);
-        connection = DriverManager.getConnection(connectionUrl + database, userid, password);
+        connection = ospOpenDatabase();
 
         // Update order status query
         String updateQuery = "UPDATE orders SET status = ? WHERE order_id = ?";

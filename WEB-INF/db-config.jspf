@@ -1,0 +1,15 @@
+<%!
+    private java.sql.Connection ospOpenDatabase() throws java.sql.SQLException {
+        String url = System.getenv("OSP_DB_URL");
+        if (url == null || url.trim().isEmpty()) {
+            url = "jdbc:mysql://localhost:3306/service_provider";
+        }
+        String username = System.getenv("OSP_DB_USER");
+        String password = System.getenv("OSP_DB_PASSWORD");
+        if (username == null || username.trim().isEmpty()
+                || password == null || password.isEmpty()) {
+            throw new java.sql.SQLException("Configure OSP_DB_USER and OSP_DB_PASSWORD before starting the application.");
+        }
+        return java.sql.DriverManager.getConnection(url, username, password);
+    }
+%>

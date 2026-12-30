@@ -1,12 +1,8 @@
-<%@ page import="java.sql.*" %>
+<%@ include file="/WEB-INF/db-config.jspf" %><%@ page import="java.sql.*" %>
 <%@ page import="java.io.*" %>
 <%
     // Database connection details
     String driver = "com.mysql.cj.jdbc.Driver";
-    String connectionUrl = "jdbc:mysql://localhost:3306/";
-    String database = "service_provider";
-    String userid = "Neha";
-    String password = "neha1469";
 
     // Get the parameters from the form
     String orderIdStr = request.getParameter("order_id");
@@ -38,7 +34,7 @@
     try {
         // Establish the database connection
         Class.forName(driver);
-        connection = DriverManager.getConnection(connectionUrl + database, userid, password);
+        connection = ospOpenDatabase();
 
         // SQL query to insert the message into user_messages
         String insertMessageQuery = "INSERT INTO user_messages (order_id, user_id, provider_id, message_text) " +

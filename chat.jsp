@@ -1,4 +1,4 @@
-<%@ page import="java.sql.*" %>
+<%@ include file="/WEB-INF/db-config.jspf" %><%@ page import="java.sql.*" %>
 <%@ page import="java.io.*" %>
 <html>
 <head>
@@ -126,7 +126,7 @@
 
             try {
                 Class.forName("com.mysql.cj.jdbc.Driver");
-                connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/service_provider", "Neha", "neha1469");
+                connection = ospOpenDatabase();
 
                 // Query to fetch both user and provider messages for this order_id, ordered by timestamp
                 String query = "SELECT message_text, user_id, provider_id, 'user' AS sender, timestamp " +

@@ -1,4 +1,4 @@
-<%@ page import="java.sql.*" %>
+<%@ include file="/WEB-INF/db-config.jspf" %><%@ page import="java.sql.*" %>
 <%@ page import="java.io.*" %>
 <%
     // Get the updated details from the form
@@ -8,10 +8,6 @@
 
     // Database connection details
     String driver = "com.mysql.jdbc.Driver";
-    String connectionUrl = "jdbc:mysql://localhost:3306/";
-    String database = "service_provider";
-    String userid = "Neha";
-    String password = "neha1469";
 
     // Fetch the logged-in provider's ID from the session
     Integer providerId = (Integer) session.getAttribute("provider_id");
@@ -26,7 +22,7 @@
     try {
         // Connect to the database
         Class.forName(driver);
-        connection = DriverManager.getConnection(connectionUrl + database, userid, password);
+        connection = ospOpenDatabase();
 
         // Query to update provider's account details
         String query = "UPDATE providers SET name = ?, email = ?, phone = ? WHERE provider_id = ?";

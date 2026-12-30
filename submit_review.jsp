@@ -1,10 +1,6 @@
-<%@ page import="java.sql.*" %>
+<%@ include file="/WEB-INF/db-config.jspf" %><%@ page import="java.sql.*" %>
 <%
     String driver = "com.mysql.jdbc.Driver";
-    String connectionUrl = "jdbc:mysql://localhost:3306/";
-    String database = "service_provider";
-    String userid = "Neha";
-    String password = "neha1469";
 
     String orderId = request.getParameter("order_id");
     String providerId = request.getParameter("provider_id");
@@ -24,7 +20,7 @@
 
     try {
         Class.forName(driver);
-        connection = DriverManager.getConnection(connectionUrl + database, userid, password);
+        connection = ospOpenDatabase();
 
         String query = "INSERT INTO reviews (order_id, user_id, provider_id, rating, review_text) VALUES (?, ?, ?, ?, ?)";
         preparedStatement = connection.prepareStatement(query);

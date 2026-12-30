@@ -1,12 +1,8 @@
-<%@ page import="java.sql.*" %>
+<%@ include file="/WEB-INF/db-config.jspf" %><%@ page import="java.sql.*" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%
     // Database connection details
     String driver = "com.mysql.jdbc.Driver";
-    String connectionUrl = "jdbc:mysql://localhost:3306/";
-    String database = "service_provider";
-    String userid = "Neha"; // Update with your MySQL username
-    String password = "neha1469";  // Update with your MySQL password
 
     Connection connection = null;
     Statement statement = null;
@@ -15,7 +11,7 @@
 
     try {
         Class.forName(driver);
-        connection = DriverManager.getConnection(connectionUrl + database, userid, password);
+        connection = ospOpenDatabase();
         statement = connection.createStatement();
 
         // Check if a new service is being added

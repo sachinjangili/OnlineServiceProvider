@@ -1,10 +1,6 @@
-<%@ page import="java.sql.*" %>
+<%@ include file="/WEB-INF/db-config.jspf" %><%@ page import="java.sql.*" %>
 <%
     String driver = "com.mysql.jdbc.Driver";
-    String connectionUrl = "jdbc:mysql://localhost:3306/";
-    String database = "service_provider";
-    String userid = "Neha";
-    String password = "neha1469";
 
     // Get the order ID from the query string
     String orderIdParam = request.getParameter("order_id");
@@ -27,7 +23,7 @@
 
     try {
         Class.forName(driver);
-        connection = DriverManager.getConnection(connectionUrl + database, userid, password);
+        connection = ospOpenDatabase();
 
         String query = "SELECT o.order_id, o.service_id, o.payment_status, " +
                        "       s.service_name, s.price AS amount " +
